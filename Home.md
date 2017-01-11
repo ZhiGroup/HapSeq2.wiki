@@ -60,6 +60,6 @@ We have a wrapper run_bam_parser.pl to call bam_parser for each BAM file and put
 
 >cat sites.vcf | grep -v '#' | cut -f 2,4,5 > sites.txt
 
-Now count.txt contains the allele count information of reads covering single sites (R1); jump1.txt contains double site allele count information for reads covering any consecutive sites (R2); and read.txt contains long range read-site coverage information (R3). sites.txt file contains sites information. jump2.txt contains similar information as jump1.txt, but currently is unused. For the detailed description of these files, please refer to HapSeq2 Manual from this web site.
+Now count.txt contains the allele count information of reads covering single sites (R1); jump1.txt contains double site allele count information for reads covering any consecutive sites (R2); and read.txt contains long range read-site coverage information (R3). sites.txt file contains sites information. jump2.txt contains similar information as jump1.txt, but currently is unused. For the detailed description of these files, please refer to HapSeq2 Manual from [this web site](http://www.ssg.uab.edu/hapseq/).
 
  Now we are ready to run HapSeq2.
