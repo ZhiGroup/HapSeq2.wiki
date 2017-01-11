@@ -63,3 +63,79 @@ We have a wrapper run_bam_parser.pl to call bam_parser for each BAM file and put
 Now count.txt contains the allele count information of reads covering single sites (R1); jump1.txt contains double site allele count information for reads covering any consecutive sites (R2); and read.txt contains long range read-site coverage information (R3). sites.txt file contains sites information. jump2.txt contains similar information as jump1.txt, but currently is unused. For the detailed description of these files, please refer to HapSeq2 Manual from [this web site](http://www.ssg.uab.edu/hapseq/).
 
  Now we are ready to run HapSeq2.
+
+## **Run HapSeq2**
+>./hapseq2 --readCounts count.txt --polymorphicSites sites.txt --readHap jump1.txt --seqReadFile read.txt --seed 1 --readForwOpt 1 --mcmcHap 2 --mcmcScale 05 -o res-hapseq --seqError 0.01 --phase --geno --quality -r 20
+
+This is the main run and could take some time. Typically this will be run as a cluster job. Be sure to prepare enough memory and CPU time.
+
+The parameters are the standard HapSeq2 option. See [here](http://www.ssg.uab.edu/hapseq/) for a complete manual of HapSeq2 program.
+
+The output files are the same as that of Mach/Thunder, with 'res-hapseq' as prefix.
+
+## **Converting MACH/Thunder/HapSeq2 results into VCF format**
+
+This can be achieved by the following script:
+
+>perl mach_to_vcf_phased.pl -m res-hapseq -s sites.txt -i CEU.sample.ID.txt > res-hapseq.vcf
+ 
+
+## **Comparing results to 1000 Genomes Project Phase 1 release**
+
+We also included a sub-section from the Omni genotyping results phased by SHAPEIT as part of 1000 Genomes Project phase 1 release.
+
+VCFTools (not included) can be used to compare the results:
+
+>vcftools --vcf res-hapseq.vcf --diff Omni.recode.vcf --diff-discordance-matrix --diff-switch-error --out compare
+
+
+You can check the results by the following:
+
+>cat compare.diff.discordance_matrix
+
+>wc compare.diff.switch
+
+## **All-in-one Script**
+### **# Setup toy-project environment**
+
+>tar zxvf HapSeq2_pipeline.tgz
+
+>cd HapSeq2_pipeline
+
+### **# Run bam_parser to prepare input for HapSeq2**
+
+>mkdir tmp_input
+
+>perl run_bam_parser.pl CEU.sample.ID.txt BAMs sites.vcf tmp_input
+
+>cat tmp_input/*.count.txt > count.txt 
+
+>cat tmp_input/*.jump1.txt > jump1.txt 
+
+>cat tmp_input/*.jump2.txt > jump2.txt
+
+>cat tmp_input/*.read.txt > read.txt
+
+>cat sites.vcf | grep -v '#' | cut -f 2,4,5 > sites.txt
+
+### **# Run HapSeq2**
+
+### **# This is basically thunder:**
+
+>./hapseq2 --readCounts count.txt --polymorphicSites sites.txt --readHap jump1.txt --seqReadFile read.txt --seed 1 -o res-thunder --seqError 0.01 --phase --geno --quality -r 20
+
+### **# This is HapSeq2**
+
+>./hapseq2 --readCounts count.txt --polymorphicSites sites.txt --readHap jump1.txt --seqReadFile read.txt --seed 1 --readForwOpt 1 --mcmcHap 2 --mcmcScale 05 -o res-hapseq --seqError 0.01 --phase --geno --quality -r 20
+
+### **# Convert MACH/Thunder/HapSeq2 results into VCF format**
+
+>perl mach_to_vcf_phased.pl -m res-hapseq -s sites.txt -i CEU.sample.ID.txt > res-hapseq.vcf
+
+### **# Comparing results to 1000 Genomes Project Phaser 1 release**
+
+>vcftools --vcf res-hapseq.vcf --diff Omni.recode.vcf --diff-discordance-matrix --diff-switch-error --out compare
+
+>cat compare.diff.discordance_matrix
+
+>wc compare.diff.switch
