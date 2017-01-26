@@ -11,17 +11,17 @@ Go to [here] (http://www.ssg.uab.edu/hapseq/) to check out the HapSeq2 program.
 ## **Tools/Softwares Required**
 
 Tool/Software   Info
+ 
+**vcftools:**	v0.1.9.0
 
-vcftools	v0.1.9.0
+**Perl:**        v5.8.8
 
-Perl	        v5.8.8
+**hapseq2:**     use 64-bit precompiled binary packaged and attached to this page.
 
-hapseq2	        use 64-bit precompiled binary packaged and attached to this page.
-
-bam_parser	use precompiled binary packaged and attached to this page.
+[**bam_parser**](https://github.com/ZhiGroup/bam_parser):	use precompiled binary packaged and attached to this page.
 
 Overview
-
+[bam_parser](https://github.com/ZhiGroup/bam_parser)
 The starting point are three things:
 
 1. A file containing a list of individuals.
@@ -41,10 +41,10 @@ To deploy the tutorial:
 This will generate a directory named HapSeq2_pipeline. Go in and get started
 >cd HapSeq2_pipeline
 
-## **Run bam_parser to prepare input for HapSeq2**
-bam_parser is a program that go over a list of BAM files and extract all relevant input files required by HapSeq2.
+## **Run [bam_parser](https://github.com/ZhiGroup/bam_parser) to prepare input for HapSeq2**
+[bam_parser](https://github.com/ZhiGroup/bam_parser) is a program that go over a list of BAM files and extract all relevant input files required by HapSeq2.
 
-We have a wrapper run_bam_parser.pl to call bam_parser for each BAM file and put the resulting files into a temporary directory tmp_input. This can take some time.
+We have a wrapper run_bam_parser.pl to call [bam_parser](https://github.com/ZhiGroup/bam_parser) for each BAM file and put the resulting files into a temporary directory tmp_input. This can take some time.
 
 >mkdir tmp_input
 
@@ -102,7 +102,7 @@ You can check the results by the following:
 
 >cd HapSeq2_pipeline
 
-### **# Run bam_parser to prepare input for HapSeq2**
+### **# Run [bam_parser](https://github.com/ZhiGroup/bam_parser) to prepare input for HapSeq2**
 
 >mkdir tmp_input
 
