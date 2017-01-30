@@ -6,8 +6,6 @@
 
 ## **Download HapSeq2** 
 
-Go to [here] (http://www.ssg.uab.edu/hapseq/) to check out the HapSeq2 program. 
-
 ## **Tools/Softwares Required**
 
 Tool/Software   Info
@@ -33,7 +31,7 @@ The starting point are three things:
 The output is a VCF file contained the phased genotypes called over the sites.
 
 **Tutorial files**
-Go to [here](http://wiki.ssg.uab.edu/download/attachments/17793094/HapSeq2_pipeline.tgz?version=3&modificationDate=1387214776000&api=v2) to download a toy example, which is a subset of the 1000 Genomes Project Phase 1 data.
+Go to [here](https://github.com/ZhiGroup/HapSeq2/blob/master/HapSeq2_pipeline.tgz) to download a toy example, which is a subset of the 1000 Genomes Project Phase 1 data.
 
 To deploy the tutorial:
 >tar zxvf HapSeq2_pipeline.tgz
@@ -60,7 +58,7 @@ We have a wrapper run_bam_parser.pl to call [bam_parser](https://github.com/ZhiG
 
 >cat sites.vcf | grep -v '#' | cut -f 2,4,5 > sites.txt
 
-Now count.txt contains the allele count information of reads covering single sites (R1); jump1.txt contains double site allele count information for reads covering any consecutive sites (R2); and read.txt contains long range read-site coverage information (R3). sites.txt file contains sites information. jump2.txt contains similar information as jump1.txt, but currently is unused. For the detailed description of these files, please refer to HapSeq2 Manual from [this web site](http://www.ssg.uab.edu/hapseq/).
+Now count.txt contains the allele count information of reads covering single sites (R1); jump1.txt contains double site allele count information for reads covering any consecutive sites (R2); and read.txt contains long range read-site coverage information (R3). sites.txt file contains sites information. jump2.txt contains similar information as jump1.txt, but currently is unused. For the detailed description of these files, please refer to HapSeq2 Manual [here](https://github.com/ZhiGroup/HapSeq2/blob/master/HapSeq2-Manual.pdf).
 
  Now we are ready to run HapSeq2.
 
@@ -69,7 +67,7 @@ Now count.txt contains the allele count information of reads covering single sit
 
 This is the main run and could take some time. Typically this will be run as a cluster job. Be sure to prepare enough memory and CPU time.
 
-The parameters are the standard HapSeq2 option. See [here](http://www.ssg.uab.edu/hapseq/) for a complete manual of HapSeq2 program.
+The parameters are the standard HapSeq2 option. See [here](https://github.com/ZhiGroup/HapSeq2/blob/master/HapSeq2-Manual.pdf) for a complete manual of HapSeq2 program.
 
 The output files are the same as that of Mach/Thunder, with 'res-hapseq' as prefix.
 
